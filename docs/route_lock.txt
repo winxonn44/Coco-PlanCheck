@@ -1,0 +1,13 @@
+GPS error          2 m        5 m       10 m       15 m    % of starts with a wrong goal
+0973fd34 nearest       0.0        0.0        5.6       28.2    (198 m route)
+0973fd34 facing        0.0        0.0        0.9        8.3    (198 m route)
+3e025efc nearest       0.0        0.0        0.2        0.8    (707 m route)
+3e025efc facing        0.1        0.0        0.1        0.7    (707 m route)
+b0ea7957 nearest       0.0        0.0        0.3        1.9    (1456 m route)
+b0ea7957 facing        0.3        0.0        0.3        1.7    (1456 m route)
+c7d48ccc nearest       0.0        0.0        0.5        4.2    (337 m route)
+c7d48ccc facing        0.0        0.0        0.8        3.9    (337 m route)
+d2689465 nearest       0.0        0.0        0.7        4.5    (861 m route)
+d2689465 facing        0.2        0.0        0.5        4.2    (861 m route)
+all      nearest       0.0        0.0        0.7        3.9  
+all      facing        0.2        0.0        0.4        2.7  
