@@ -1,0 +1,50 @@
+1000 scenes, first 5.0 m checked; all numbers in %
+rule | chosen path bad | stop | good top path rejected | good top path not used
+
+tilt sd 0 deg, leak 0 px; clearance error median 0.019, p95 0.051 m
+   no check          69.9    0.0    0.0    0.0
+   strip 0.56 m       1.2   19.9    0.3    0.3
+   strip 0.76 m       0.3   32.8   20.9   20.9
+   clear >= 0.28      0.0   23.8    5.6    5.6
+   fallback widest    0.0   23.8    5.6    5.6
+   always widest      0.0   23.8    5.6   57.5
+
+tilt sd 1 deg, leak 0 px; clearance error median 0.050, p95 0.273 m
+   no check          69.0    0.0    0.0    0.0
+   strip 0.56 m      11.1   21.9    6.5    6.5
+   strip 0.76 m       5.2   33.3   24.2   24.2
+   clear >= 0.28      7.2   26.2   13.5   13.5
+   fallback widest    4.9   26.2   13.5   13.5
+   always widest      3.1   26.2   13.5   65.2
+
+tilt sd 2 deg, leak 0 px; clearance error median 0.091, p95 0.506 m
+   no check          69.0    0.0    0.0    0.0
+   strip 0.56 m      16.0   24.8   17.1   17.1
+   strip 0.76 m      14.2   35.3   28.1   28.1
+   clear >= 0.28     14.1   28.3   21.0   21.0
+   fallback widest   11.4   28.3   21.0   21.0
+   always widest      8.8   28.3   21.0   67.4
+
+tilt sd 0 deg, leak 2 px; clearance error median 0.109, p95 0.643 m
+   no check          69.9    0.0    0.0    0.0
+   strip 0.56 m      34.4    8.7    0.0    0.0
+   strip 0.76 m      26.2   14.2    3.3    3.3
+   clear >= 0.28     30.0   11.0    0.3    0.3
+   fallback widest   26.5   11.0    0.3    0.3
+   always widest     21.1   11.0    0.3   63.8
+
+tilt sd 1 deg, leak 2 px; clearance error median 0.098, p95 0.653 m
+   no check          69.0    0.0    0.0    0.0
+   strip 0.56 m      34.0    9.3    1.9    1.9
+   strip 0.76 m      29.4   17.7    9.0    9.0
+   clear >= 0.28     31.4   11.6    3.5    3.5
+   fallback widest   28.2   11.6    3.5    3.5
+   always widest     23.9   11.6    3.5   63.9
+
+tilt sd 1 deg, leak 4 px; clearance error median 0.232, p95 0.857 m
+   no check          69.0    0.0    0.0    0.0
+   strip 0.56 m      46.4    5.4    0.6    0.6
+   strip 0.76 m      40.3    8.3    1.3    1.3
+   clear >= 0.28     43.7    6.2    0.6    0.6
+   fallback widest   39.3    6.2    0.6    0.6
+   always widest     32.2    6.2    0.6   65.5

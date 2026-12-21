@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plancheck"
+version = "0.0.1"
+description = "A camera-based walkable-ground and clearance check for sidewalk robot plans"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = ["numpy", "opencv-python-headless", "onnxruntime", "torch", "torchvision", "pyarrow", "pyyaml", "voronav @ git+https://github.com/winxonn44/voro-navi-system@main"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
