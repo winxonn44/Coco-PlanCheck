@@ -1,0 +1,11 @@
+pyproject.toml
+README.md
+configs/
+src/
+scripts/run_bruinml.sh
+scripts/setup_bruinml.sh
+data/sidewalk-semantic/id2label.json
+data/sidewalk-semantic/data/train-00000-of-00001.parquet
+scripts/queue_bruinml.sh
+scripts/start_bruinml.sh
+scripts/run_round2.sh

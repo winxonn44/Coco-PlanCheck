@@ -1,0 +1,5 @@
+# A quick check on the Mac that round two trains: few photos, two epochs.
+epochs: 2
+limit: 64
+harsh: true
+fisheye_share: 0.5

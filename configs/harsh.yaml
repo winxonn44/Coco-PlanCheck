@@ -1,0 +1,4 @@
+# Round two: the main run plus shade, night and motion blur.
+epochs: 60
+workers: 8
+harsh: true

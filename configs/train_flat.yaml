@@ -1,0 +1,4 @@
+# Hypothesis 3: the same run without the fisheye warp.
+epochs: 60
+workers: 8
+fisheye: false

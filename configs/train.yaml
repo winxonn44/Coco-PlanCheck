@@ -1,0 +1,3 @@
+# The real run.
+epochs: 60
+workers: 8

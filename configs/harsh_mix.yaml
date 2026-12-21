@@ -1,0 +1,5 @@
+# Round two: as harsh.yaml, but only half the photos get the fisheye warp.
+epochs: 60
+workers: 8
+harsh: true
+fisheye_share: 0.5

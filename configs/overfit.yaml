@@ -1,0 +1,6 @@
+# Can the model memorise 8 images? Must pass 0.95 IoU before any real run.
+limit: 8
+overfit: true
+epochs: 150
+batch: 8
+workers: 0
