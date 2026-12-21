@@ -1,0 +1,13 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+# Never commit clips, frames, weights or dataset images.
+data/
+weights/
+runs/
+*.onnx
+*.ckpt
+*.mp4
+.DS_Store
