@@ -1,0 +1,52 @@
+{
+ "No check": {
+  "iou": null,
+  "Right goal off": 0.044444444444444446,
+  "Right goal stop": 0.0,
+  "Goal 90\u00b0 off off": 0.39999999999999997,
+  "Goal 90\u00b0 off stop": 0.0,
+  "GPS 10 m off off": 0.07777777777777778,
+  "GPS 10 m off stop": 0.0
+ },
+ "SAM 2 (small/top_score/default)": {
+  "iou": 0.8288595173700736,
+  "Right goal off": 0.0,
+  "Right goal stop": 0.39999999999999997,
+  "Goal 90\u00b0 off off": 0.1111111111111111,
+  "Goal 90\u00b0 off stop": 0.4222222222222222,
+  "GPS 10 m off off": 0.044444444444444446,
+  "GPS 10 m off stop": 0.41111111111111115
+ },
+ "Trained model, seed 0": {
+  "iou": 0.7867175379006307,
+  "Right goal off": 0.044444444444444446,
+  "Right goal stop": 0.044444444444444446,
+  "Goal 90\u00b0 off off": 0.14444444444444446,
+  "Goal 90\u00b0 off stop": 0.05555555555555555,
+  "GPS 10 m off off": 0.07777777777777778,
+  "GPS 10 m off stop": 0.044444444444444446
+ },
+ "Trained model, seed 1": {
+  "iou": 0.7653663938380681,
+  "Right goal off": 0.044444444444444446,
+  "Right goal stop": 0.13333333333333333,
+  "Goal 90\u00b0 off off": 0.12222222222222223,
+  "Goal 90\u00b0 off stop": 0.1111111111111111,
+  "GPS 10 m off off": 0.07777777777777778,
+  "GPS 10 m off stop": 0.08888888888888889
+ },
+ "Hand labels (best case)": {
+  "iou": 1.0,
+  "Right goal off": 0.0,
+  "Right goal stop": 0.0,
+  "Goal 90\u00b0 off off": 0.0,
+  "Goal 90\u00b0 off stop": 0.03333333333333333,
+  "GPS 10 m off off": 0.0,
+  "GPS 10 m off stop": 0.0
+ },
+ "speed_ms": {
+  "model_cpu": 14.657937979791313,
+  "sam2": 442.4307920271531,
+  "checker_python": 23.361583007499576
+ }
+}
