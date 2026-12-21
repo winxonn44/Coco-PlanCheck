@@ -1,0 +1,53 @@
+First 5 m checked. Percent of frames, averaged over clips so each clip counts once.
+
+== wrong_goal: size of the error
+                                                -90   -60   -30     0    30    60    90   180
+  top path off                                   69    32    28    25    20    15    57    31
+  top path far off                               55     9     9     9     8     8    37    31
+  top path plans to stop (kept, unchecked)        0     0     0     0     0     0     0     1
+  top path out of view, e.g. reversing            0     0     0     0     0     0     0    48
+  checker stops                                  20     9     7     7     7     4    17     7
+  checker switches to another path               49    23    21    19    13    11    40    72
+  frames with the top path off (of 75)           52    24    21    19    15    11    43    23
+    ... where another path passes                37    17    16    14    10     8    30    20
+    gap to human path after a switch, next (m) 0.76  0.43  0.53  0.61  0.71  0.68  1.07  1.84
+    gap to human path after a switch, widest (m) 0.77  0.43  0.49  0.55  0.73  0.68  1.20  2.07
+    gap to human path of the rejected top (m)  2.02  0.70  0.47  0.51  0.55  0.74  1.96  4.99
+  per clip, top path off / far off, %
+  0973fd34                                       60    27    27    13    13    13    73    47
+                                                 40     7    13     7     7    13    53    47
+  3e025efc                                       73    47    53    53    33    27    53     7
+                                                 47     7    13    13     7     7    20     7
+  b0ea7957                                       93    27    13    20    13     7    87    13
+                                                 87     0     0     0     0     0    53    13
+  c7d48ccc                                       67    20    20    27    27    20    67    27
+                                                 53    13    20    27    27    20    60    27
+  d2689465                                       53    40    27    13    13     7     7    60
+                                                 47    20     0     0     0     0     0    60
+
+== policy: size of the error
+                                                -10    -5    -2     0     2     5    10
+  top path off                                   27    24    25    25    24    24    24
+  top path far off                                8     9     9     9     9     8     8
+  top path plans to stop (kept, unchecked)        0     0     0     0     0     0     0
+  top path out of view, e.g. reversing            0     0     0     0     0     0     0
+  checker stops                                   8     7     7     7     7     5     7
+  checker switches to another path               19    17    19    19    17    19    17
+  frames with the top path off (of 75)           20    18    19    19    18    18    18
+    ... where another path passes                14    13    14    14    13    14    13
+    gap to human path after a switch, next (m) 0.51  0.68  0.58  0.61  0.59  0.57  0.60
+    gap to human path after a switch, widest (m) 0.52  0.68  0.56  0.55  0.58  0.58  0.75
+    gap to human path of the rejected top (m)  0.59  0.58  0.49  0.51  0.57  0.56  0.63
+  per clip, top path off / far off, %
+  0973fd34                                       27    27    20    13    13    20    33
+                                                 13    13     7     7     7     7     7
+  3e025efc                                       47    47    53    53    53    47    33
+                                                 13    13    13    13    13     7     7
+  b0ea7957                                       13    13    20    20    13    13    13
+                                                  0     0     0     0     0     0     0
+  c7d48ccc                                       20    20    27    27    27    27    27
+                                                 13    20    27    27    27    27    27
+  d2689465                                       27    13     7    13    13    13    13
+                                                  0     0     0     0     0     0     0
+
+Human-driven path: off in 18, far off in 5 of 75 frames (false alarms)
