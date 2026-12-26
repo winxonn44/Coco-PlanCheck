@@ -24,6 +24,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--voronav", type=Path, required=True)
     ap.add_argument("--pick", help="model/rule/prompt")
+    ap.add_argument("--test-set", action="store_true", help="with --pick: the fresh test frames, not every 5th frame")
     ap.add_argument("--out", type=Path, default=Path("runs/sam2"))
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
@@ -32,6 +33,13 @@ def main():
         model, rule, prompt = a.pick.split("/")
         seg = Sam2Floor(model, select=rule, checkpoint_dir=weights)
         out, ms = {}, []
+        if a.test_set:
+            frames = sorted(Path("runs/test_frames").glob("*.png"))
+            assert len(frames) == 30
+            masks = {f.stem: seg.segment_image(np.array(Image.open(f).convert("RGB")), PROMPTS[prompt]) for f in frames}
+            np.savez_compressed(a.out / "test.npz", pick=a.pick, **masks)
+            print(len(masks), "masks for the test set")
+            return
         for f in sorted(Path("runs/driven_frames").glob("*.npz")):
             masks = []
             for frame in np.load(f)["frames"]:

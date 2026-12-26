@@ -1,8 +1,12 @@
-"""Local labeling tool for the 75 evaluation frames. Everything stays on this computer.
+"""Local labeling tool for the evaluation frames. Everything stays on this computer.
 
-    .venv/bin/python tools/label.py      then open http://localhost:8765
+    .venv/bin/python tools/label.py           the 75 original frames, saved in labels/
+    .venv/bin/python tools/label.py --test    the 30 fresh test frames, saved in labels_test/
+
+Then open http://localhost:8765
 """
 
+import argparse
 import json
 import re
 import sys
@@ -14,7 +18,7 @@ import cv2
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from plancheck.run_policy import eval_frames, load_clip  # noqa: E402
+from plancheck.run_policy import THRESHOLD_CLIPS, eval_frames, load_clip, test_frames  # noqa: E402
 
 PORT, LABELS, FRAMES = 8765, ROOT / "labels", ROOT / "runs/label_frames"
 NAME = re.compile(r"[0-9a-f]{8}_\d{3}")
@@ -22,13 +26,15 @@ SAVING = threading.Lock()
 REVIEW = ROOT / "runs/label_review.json"  # {frame: what to touch up}
 
 
-def extract():
+def extract(fresh=False):
     for clip in sorted(p for p in (ROOT.parent / "FlowPilot-main/mini_data").iterdir() if p.is_dir()):
-        if len(list(FRAMES.glob(f"{clip.name[:8]}_*.png"))) == 15:
+        if fresh and clip.name[:8] in THRESHOLD_CLIPS:
+            continue
+        if len(list(FRAMES.glob(f"{clip.name[:8]}_*.png"))) == (10 if fresh else 15):
             continue
         frames = load_clip(clip)["frames"]
         FRAMES.mkdir(parents=True, exist_ok=True)
-        for t in eval_frames(len(frames), 15):
+        for t in test_frames(len(frames)) if fresh else eval_frames(len(frames), 15):
             cv2.imwrite(str(FRAMES / f"{clip.name[:8]}_{t:03d}.png"), frames[t][..., ::-1])
 
 
@@ -74,6 +80,11 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    extract()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--test", action="store_true", help="the fresh test frames")
+    fresh = ap.parse_args().test
+    if fresh:  # separate folders, so the original labels can't be touched
+        LABELS, FRAMES, REVIEW = ROOT / "labels_test", ROOT / "runs/test_frames", ROOT / "runs/test_review.json"
+    extract(fresh)
     print(f"Labeling tool: http://localhost:{PORT}  (Ctrl+C to stop; labels save by themselves)", flush=True)
     ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()

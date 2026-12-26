@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from plancheck.run_policy import H, add_error, driven_path, signed_offset
+from plancheck.run_policy import H, add_error, driven_path, eval_frames, signed_offset, test_frames
 
 EAST = np.array([[0.0, 0.0], [10.0, 0.0], [10.0, 0.0], [50.0, 0.0]])
 
@@ -37,3 +37,9 @@ def test_positive_heading_error_swings_the_goal_right():
     x, y, yaw = add_error(np.array([[0.0, 0.0, np.pi / 2]]), "yaw", 90)[-1]
     left = -np.sin(yaw) * (0 - x) + np.cos(yaw) * (20 - y)
     assert left == pytest.approx(-20)
+
+
+def test_fresh_frames_are_the_ones_in_the_plan_and_never_labeled_before():
+    fresh = test_frames(400).tolist()
+    assert fresh == [29, 50, 93, 115, 158, 179, 222, 243, 286, 308]  # docs/TEMPORAL_PLAN.md
+    assert not set(fresh) & set(eval_frames(400, 15).tolist())

@@ -8,8 +8,8 @@ from .camera import Fisheye
 from .checker import STOP, choose, margins, read_ground, strip_margins
 from .clearance import BLOCKED, UNKNOWN, WALKABLE
 from .labels import outside_lens
+from .run_policy import THRESHOLD_CLIPS as THRESHOLD_CLIPS
 
-THRESHOLD_CLIPS = ("3e025efc", "c7d48ccc")
 THRESHOLDS = np.round(np.arange(0.30, 0.951, 0.05), 2)
 MAX_M = 3.0
 RULES = {"strip": (strip_margins, "next"), "clearance, next": (margins, "next"), "clearance, widest": (margins, "widest")}

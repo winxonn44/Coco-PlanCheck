@@ -73,6 +73,8 @@ def score(job):
         inter, union = np.sum([iou(m, y) for m, y in zip(masks, d["labels"])], axis=0)
         got["iou"] = inter / union
     for title, run, sizes in CONDITIONS:
+        if run not in d["plans"]:  # the fresh test set has no GPS runs
+            continue
         rows = [int(np.flatnonzero(d["shift"][run] == s)[0]) for s in sizes]
         plans = d["plans"][run][rows]
         truth, short = all_margins(plans, d["labels"]), is_short(plans)

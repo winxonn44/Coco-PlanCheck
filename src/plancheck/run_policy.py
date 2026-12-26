@@ -19,6 +19,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+THRESHOLD_CLIPS = ("3e025efc", "c7d48ccc")  # everything is tuned on these; the other three are only for reporting
 T, H = 20, 80  # frames in, plan steps out (4 s at 20 Hz)
 WEIGHTS = "weights/flowpilot-dst-small/flowpilot_dst_fastvit_t12.onnx"
 
@@ -44,6 +45,16 @@ def load_clip(clip: Path) -> dict:
 def eval_frames(n: int, count: int) -> np.ndarray:
     """Evenly spaced frames that all have 1 s of past and 4 s of future. Labels use these too."""
     return np.linspace(T - 1, n - H - 1, count).astype(int)
+
+
+def test_frames(n: int, count=10) -> np.ndarray:
+    """The fresh test frames: midway between the 15 labeled ones, thinned evenly. Fixed before any vote existed."""
+    old = eval_frames(n, 15)
+    mid = (old[:-1] + old[1:]) // 2
+    return mid[np.round(np.linspace(0, len(mid) - 1, count)).astype(int)]
+
+
+test_frames.__test__ = False  # a helper, not a pytest test
 
 
 def driven_path(c: dict, t: int) -> np.ndarray:
@@ -75,7 +86,7 @@ def signed_offset(route_xy: np.ndarray, pose) -> float:
 
 
 def run_clip(job) -> str:
-    clip, flowpilot, weights, kind, shifts, n_frames, threads, out = job
+    clip, flowpilot, weights, kind, shifts, n_frames, threads, out, fresh = job
     sys.path.insert(0, str(flowpilot))
     import onnxruntime as ort
     from flowpilot import FlowPilotNavigator, Route, RouteGoal
@@ -86,7 +97,7 @@ def run_clip(job) -> str:
     nav._session = ort.InferenceSession(str(weights), opts, providers=["CPUExecutionProvider"])
 
     c = load_clip(clip)
-    ts = eval_frames(len(c["frames"]), n_frames)
+    ts = test_frames(len(c["frames"])) if fresh else eval_frames(len(c["frames"]), n_frames)
     plans = np.zeros((len(shifts), len(ts), 6, H, 5), np.float32)
     scores, offset = np.zeros(plans.shape[:3], np.float32), np.zeros(plans.shape[:2])
     t0 = time.perf_counter()
@@ -121,6 +132,7 @@ def main():
     ap.add_argument("--kind", choices=["side", "ahead", "yaw"], default="side")
     ap.add_argument("--shifts", nargs="+", type=float, default=[-10, -5, -2, 0, 2, 5, 10])
     ap.add_argument("--frames", type=int, default=15, help="evenly spaced frames per clip")
+    ap.add_argument("--test-set", action="store_true", help="the fresh test frames instead (docs/TEMPORAL_PLAN.md)")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--threads", type=int, default=2, help="per worker")
     ap.add_argument("--out", type=Path, default=Path("runs/policy"))
@@ -130,7 +142,7 @@ def main():
         clips = [p for p in clips if p.name.startswith(tuple(a.clips))]
     if not clips:
         raise SystemExit("no matching clips")
-    jobs = [(p, a.flowpilot, a.weights, a.kind, a.shifts, a.frames, a.threads, a.out) for p in clips]
+    jobs = [(p, a.flowpilot, a.weights, a.kind, a.shifts, a.frames, a.threads, a.out, a.test_set) for p in clips]
     with ProcessPoolExecutor(a.workers) as pool:
         for line in pool.map(run_clip, jobs):
             print(line, flush=True)

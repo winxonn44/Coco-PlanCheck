@@ -16,11 +16,15 @@ TINT = {WALKABLE: (60, 220, 60), UNKNOWN: (0, 210, 255)}
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=Path("runs/labels"))
+    ap.add_argument("--test", action="store_true", help="the fresh test set")
     a = ap.parse_args()
+    frames, labels = ("runs/test_frames", "labels_test") if a.test else ("runs/label_frames", "labels")
+    if a.test:
+        a.out = Path("runs/labels_test")
     a.out.mkdir(parents=True, exist_ok=True)
     tiles, problems = {}, []
-    for f in sorted(Path("runs/label_frames").glob("*.png")):
-        lab = Path("labels") / f"{f.stem}.json"
+    for f in sorted(Path(frames).glob("*.png")):
+        lab = Path(labels) / f"{f.stem}.json"
         img = cv2.imread(str(f))
         if not lab.exists() or not json.loads(lab.read_text())["done"]:
             problems.append(f"{f.stem}: {'not marked done' if lab.exists() else 'missing'}")
